@@ -8,6 +8,6 @@ To preview the site, run `python -m http.server 8000 --bind 127.0.0.1` from this
 
 ## 2027-01-01
 
-The homepage lists academic affiliations, research interests, education and honors in English and Chinese. Links below the portrait lead to email, GitHub and X. The original [calculator](https://xiahy23.github.io/calculator/) remains available at `/calculator/`.
+The homepage lists academic affiliations, research interests, education and honors in English and Chinese. Links below the portrait lead to email, GitHub and X. A separate News section highlights the 2026 WRC Dexterous Hand Games silver medal.
 
-The design uses plain HTML, local assets and one stylesheet. Local Chromium checks covered both languages, narrow and wide layouts, portrait loading, contact destinations, language switching and calculator input.
+The design uses plain HTML, local assets and one stylesheet. Local Chromium checks covered both languages, narrow and wide layouts, portrait loading, contact destinations and language switching. The retired subpage and its assets now return HTTP 404 in local tests.

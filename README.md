@@ -21,3 +21,5 @@ Both homepages list each award year for the National Scholarship (2024, 2025, 20
 Robotics and Engineering Competitions replaces News. The new section follows Teaching Assistant Experience and lists the World Humanoid Robot Games, the Embodied AI Challenge and the Electronic Design Competition. Selected Honors retains five entries. Local checks verified order, awards, dates and no duplicates in both languages across nine widths.
 
 Each competition now lists team size and personal contributions, including on-site integration, debugging and troubleshooting at the World Humanoid Robot Games. Both languages match the approved preview. Layout and navigation checks passed at nine viewport widths.
+
+Competition descriptions now start collapsed. Each summary shows the event, date, award and team size. Native HTML details elements support independent expansion without JavaScript. Local Chromium checks covered both languages, pointer and keyboard controls, and narrow and wide layouts.

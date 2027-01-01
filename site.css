@@ -86,15 +86,52 @@ html:lang(zh) h1 { letter-spacing: .04em; }
   li { break-inside: avoid; }
 }
 #competitions h2 { text-wrap: balance; }
-#competitions li + li { margin-top: 1.35rem; }
-#competitions li div { text-wrap: pretty; }
-#competitions .result { margin-top: .12rem; font-size: .95rem; color: #494949; }
-#competitions .role { margin-top: .25rem; font-size: .975rem; line-height: 1.55; }
+#competitions li { display: block; }
+#competitions li + li { margin-top: 1rem; }
+#competitions summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: .12rem 1rem;
+  list-style: none;
+  cursor: pointer;
+}
+#competitions summary::-webkit-details-marker { display: none; }
+#competitions summary:focus-visible { outline: 2px solid #123e96; outline-offset: 4px; }
+#competitions .result { grid-column: 1 / -1; font-size: .95rem; color: #494949; }
+#competitions .team { white-space: nowrap; }
+#competitions .toggle {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  width: 20px;
+  height: 20px;
+  margin-left: 8px;
+  border: 1px solid #adbfda;
+  border-radius: 50%;
+  color: #123e96;
+}
+#competitions .toggle::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+#competitions details[open] .toggle { transform: rotate(180deg); }
+#competitions summary:is(:hover, :focus-visible) .toggle { background: #eef4ff; border-color: currentColor; }
+#competitions .role { margin-top: .35rem; font-size: .975rem; text-wrap: pretty; line-height: 1.55; }
 html:lang(zh) #competitions .role { line-height: 1.75; }
 @media (max-width: 45rem) {
-  #competitions li { display: block; position: relative; }
-  #competitions li strong { display: block; padding-right: 3.2rem; text-wrap: balance; }
-  #competitions li:first-child strong { padding-right: 5.8rem; }
-  #competitions .dates { position: absolute; top: 0; right: 0; }
+  #competitions summary { column-gap: .65rem; }
+  #competitions strong { text-wrap: balance; }
   #competitions .result { font-size: .89rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #competitions .toggle { transition: transform .2s ease; }
+}
+@media print {
+  #competitions .toggle { display: none; }
+  #competitions details::details-content { content-visibility: visible; }
 }

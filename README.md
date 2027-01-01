@@ -8,6 +8,6 @@ To preview the site, run `python -m http.server 8000 --bind 127.0.0.1` from this
 
 ## 2027-01-01
 
-Updated the English and Chinese introductions with THU Tong Class membership and revised scholarship years. The research section covers in-hand sponge rotation and the SAPG study. The original [calculator](https://xiahy23.github.io/calculator/) now lives at `/calculator/` and its keys fit narrow screens.
+The homepage lists academic affiliations, research interests, education and honors in English and Chinese. Links below the portrait lead to email, GitHub and X. The original [calculator](https://xiahy23.github.io/calculator/) remains available at `/calculator/`.
 
-Local Chromium checks covered widths of 320, 390, 705, 768 and 1280 pixels, section navigation, language switching, portrait loading and calculator input. Project descriptions are intentionally limited to short overviews.
+The design uses plain HTML, local assets and one stylesheet. Local Chromium checks covered both languages, narrow and wide layouts, portrait loading, contact destinations, language switching and calculator input.

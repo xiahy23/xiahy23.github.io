@@ -10,71 +10,45 @@
   <link rel="alternate" hreflang="en" href="https://xiahy23.github.io/">
   <link rel="alternate" hreflang="zh-Hans" href="https://xiahy23.github.io/zh.html">
   <link rel="alternate" hreflang="x-default" href="https://xiahy23.github.io/">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=2">
 </head>
-<body id="top">
-  <nav aria-label="Navigation">
-    <a href="#research">Research</a>
-    <a href="#education">Education</a>
-    <a href="#honors">Honors</a>
-    <a class="language" href="zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
-  </nav>
+<body>
   <main>
     <header>
-      <h1>Hongyu Xia <span lang="zh-Hans">夏弘宇</span></h1>
+      <div class="name">
+        <h1>Hongyu Xia <span lang="zh-Hans">夏弘宇</span></h1>
+        <a class="language" href="zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+      </div>
       <div class="intro">
         <p>I am an undergraduate in Automation at Tsinghua University and a member of the THU Tong Class (AGI Class), graduating in 2027.</p>
-        <p>I’m a research intern at <a href="https://eng.bigai.ai/about/">BIGAI</a> and an intern at ManuPraxRobotics <span lang="zh-Hans">(机本智能)</span>.</p>
-        <p>I study <strong>dexterous manipulation</strong> through reinforcement learning and experiments on robot hands. I’m particularly interested in how a hand can finish one movement while leaving its fingers in a good position for the next.</p>
-        <div class="contact">
-          <a href="mailto:xiahy23@mails.tsinghua.edu.cn">Email</a>
-          <a href="https://github.com/xiahy23">GitHub</a>
-          <a href="https://x.com/xiahy23">X (Twitter)</a>
-        </div>
+        <p>I am a research intern at <a href="https://eng.bigai.ai/about/">BIGAI</a> and an intern at ManuPraxRobotics <span lang="zh-Hans">(机本智能)</span>.</p>
+        <p>I work on dexterous manipulation and reinforcement learning. I’m particularly interested in how a robot hand can reposition its fingers for the next turn while keeping hold of an object.</p>
+      </div>
+      <div class="contact">
+        <a href="mailto:xiahy23@mails.tsinghua.edu.cn">Email</a>
+        <a href="https://github.com/xiahy23">GitHub</a>
+        <a href="https://x.com/xiahy23">X (Twitter)</a>
       </div>
     </header>
-    <section id="research">
-      <h2>Research</h2>
-      <article id="sponge">
-        <div class="topic">Hardware</div>
-        <div>
-          <h3>Turning a kitchen sponge in one hand</h3>
-          <p>A kitchen sponge can stick to a gloved finger as it pulls away, undoing part of the turn. I use visual estimates of the sponge’s position and orientation to time the handoff between fingers. I tested this rule-based controller on a Wuji hand provided by ManuPraxRobotics during my internship there.</p>
-        </div>
-      </article>
-      <article id="sapg">
-        <div class="topic">Policy learning</div>
-        <div>
-          <h3>How the joint controller affects comparisons of SAPG and PPO</h3>
-          <p>In simulation, I changed how the joint controller responded to small commands during training. On some tasks, this reversed the ranking of <a href="https://proceedings.mlr.press/v235/singla24a.html">SAPG</a> and PPO. In a separate tool manipulation task, I found that sharing experience across policies also affected how the optimizer adjusted its learning rate. To measure what the shared samples contribute, I need to control for both effects.</p>
-        </div>
-      </article>
-    </section>
     <section id="education">
       <h2>Education</h2>
       <div class="degree">
-        <div><h3>Tsinghua University</h3>
-          <p>B.Eng. in Automation, expected 2027</p>
-        </div>
-        <span>Aug 2023 – present</span>
+        <div><strong>Tsinghua University</strong>, B.Eng. in Automation</div>
+        <span class="dates">Aug 2023 – present</span>
       </div>
     </section>
     <section id="honors">
-      <h2>Selected honors</h2>
+      <h2>Selected Honors</h2>
       <ul>
-        <li><span class="year">2024–2026</span><div>National Scholarship, China</div></li>
-        <li><span class="year">2025–2026</span><div>Tsinghua Alumni Huang Yicong Scholarship for Artificial General Intelligence</div></li>
-        <li><span class="year">2026</span><div>Xiao Shutie Mathematical Modeling Scholarship, Tsinghua University</div></li>
-        <li><span class="year">2025</span><div>Second Prize, Tsinghua Department of Automation’s first Embodied AI Challenge</div></li>
-        <li><span class="year">2024</span><div>National First Prize, China Undergraduate Mathematical Contest in Modeling <span>(team captain)</span></div></li>
-        <li><span class="year">2024</span><div>Grand Prize, 25th Tsinghua University Electronic Design Competition</div></li>
-        <li><span class="year">2024</span><div>First Prize, 40th Interregional University Physics Competition <span>(non-physics majors, Group A)</span></div></li>
+        <li><div>National Scholarship, China</div><span class="year">2024–2026</span></li>
+        <li><div>Tsinghua Alumni Huang Yicong Scholarship for Artificial General Intelligence</div><span class="year">2025–2026</span></li>
+        <li><div>Xiao Shutie Mathematical Modeling Scholarship, Tsinghua University</div><span class="year">2026</span></li>
+        <li><div>Second Prize, Tsinghua Department of Automation’s first Embodied AI Challenge</div><span class="year">2025</span></li>
+        <li><div>National First Prize, China Undergraduate Mathematical Contest in Modeling <span>(team captain)</span></div><span class="year">2024</span></li>
+        <li><div>Grand Prize, 25th Tsinghua University Electronic Design Competition</div><span class="year">2024</span></li>
+        <li><div>First Prize, 40th Interregional University Physics Competition <span>(non-physics majors, Group A)</span></div><span class="year">2024</span></li>
       </ul>
     </section>
   </main>
-  <footer>
-    <span>Updated January 2027</span>
-    <a href="#top">Back to top ↑</a>
-  </footer>
 </body>
 </html>

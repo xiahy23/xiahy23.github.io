@@ -1,0 +1,105 @@
+:root {
+  color-scheme: light;
+  --paper: #fdfcf8;
+  --ink: #152e30;
+  --body: #273b3e;
+  --quiet: #55676a;
+  --teal: #076958;
+  --line: #d4dcd6;
+  --serif: Georgia, "Times New Roman", "Songti SC", SimSun, serif;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+}
+* { box-sizing: border-box; }
+body {
+  margin: auto;
+  max-width: 59rem;
+  padding: 0 var(--gutter);
+  background: var(--paper);
+  color: var(--body);
+  font: 1rem/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul { margin: 0; }
+a { color: var(--teal); text-underline-offset: .2em; text-decoration-thickness: .065em; }
+a:hover { color: #963e1d; text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+nav, footer, .contact, .degree { display: flex; align-items: baseline; }
+nav, footer {
+  gap: clamp(1rem, 3vw, 1.9rem);
+  font-size: .9rem;
+  padding: 1.35rem 0;
+}
+nav { border-bottom: 1px solid var(--line); }
+nav a, footer a { color: var(--quiet); text-decoration: none; }
+.language { margin-left: auto; color: var(--teal); font-weight: 600; }
+header {
+  display: grid;
+  grid-template-columns: 1fr 23%;
+  column-gap: 6%;
+  align-items: center;
+  margin: 3.25rem 0 3.4rem;
+}
+header img {
+  grid-area: 1 / 2 / 3;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+}
+h1, h2 { color: var(--ink); font: normal 2rem/1.16 var(--serif); }
+h1 { font-size: clamp(2.65rem, 6vw, 3.65rem); letter-spacing: -.04em; }
+h1 span { font-size: .45em; letter-spacing: .025em; color: var(--quiet); white-space: nowrap; margin-left: .24em; }
+.intro { font-size: 1.065rem; }
+.intro p { margin-top: .88rem; }
+.contact { margin-top: 1.12rem; gap: 1.38rem; font-size: .95rem; font-weight: 600; }
+section { margin-bottom: 2.9rem; scroll-margin-top: 1rem; }
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.35rem;
+  letter-spacing: -.025em;
+}
+h2::after { content: ""; flex: 1; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.13rem; line-height: 1.4; font-weight: 600; letter-spacing: -.012em; color: var(--ink); }
+article, li { display: grid; grid-template-columns: 9.55rem 1fr; align-items: baseline; }
+article + article { margin-top: 1.78rem; }
+article p { margin-top: .38rem; }
+.topic { color: var(--teal); font-weight: 600; font-size: .9rem; }
+.degree, footer { justify-content: space-between; }
+.degree span, .year, li div span, footer { color: var(--quiet); }
+.degree span, .year { font-size: .91rem; font-variant-numeric: tabular-nums; }
+ul { list-style: none; padding: 0; }
+li + li { margin-top: .67rem; }
+footer { border-top: 1px solid var(--line); padding-bottom: 2.5rem; font-size: .85rem; }
+html:lang(zh) p { line-height: 1.85; }
+html:lang(zh) h1, html:lang(zh) h2 { letter-spacing: .035em; }
+html:lang(zh) h1 span { letter-spacing: 0; }
+@media (max-width: 44rem) {
+  header { margin: 2.1rem 0 2.5rem; grid-template-columns: 1fr 22%; column-gap: .8rem; }
+  header img { grid-area: 1 / 2; max-width: 6.3rem; justify-self: end; }
+  .intro { grid-column: 1 / -1; font-size: 1rem; }
+  h1 { font-size: clamp(2rem, 8.6vw, 2.7rem); }
+  h1 span { display: block; margin: .45rem 0 0; font-size: .56em; }
+  nav { padding: 1rem 0; font-size: .84rem; gap: clamp(.72rem, 3.7vw, 1.3rem); }
+  h2 { font-size: 1.7rem; gap: .8rem; margin-bottom: 1rem; }
+  h3 { font-size: 1.08rem; }
+  article { display: block; }
+  .topic { font-size: .83rem; margin-bottom: .26rem; }
+  .degree { flex-direction: column; gap: .25rem; }
+  section { margin-bottom: 2.3rem; }
+  li { grid-template-columns: 4.2rem 1fr; }
+  .year { font-size: .85rem; }
+  li + li { margin-top: .95rem; }
+  .year span { display: block; }
+  .year .join { display: none; }
+  li div { text-wrap: pretty; }
+}
+@media print {
+  body { font-size: 10pt; background: white; }
+  nav, footer { display: none; }
+  header { margin: 1rem 0; }
+  header img { max-width: 8rem; }
+  .intro { font-size: 10.5pt; }
+  article, li { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}

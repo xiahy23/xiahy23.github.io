@@ -46,3 +46,7 @@ button:hover {
     display: flex;
     justify-content: center; /* 使按钮居中 */
 }
+/* Keep the five keys in each row within narrow viewports. */
+.calculator, .calculator input { box-sizing: border-box; }
+.calculator button { min-width: 0; font-size: min(14vh, 8vw); }
+.calculator input { font-size: min(14vh, 12vw); }

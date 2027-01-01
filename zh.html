@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>夏弘宇 | 机器人与灵巧操作</title>
+  <meta name="description" content="夏弘宇，清华大学自动化系本科生。研究方向包括灵巧操作、强化学习与机器人控制。">
+  <meta name="author" content="Hongyu Xia">
+  <link rel="canonical" href="https://xiahy23.github.io/zh.html">
+  <link rel="alternate" hreflang="en" href="https://xiahy23.github.io/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://xiahy23.github.io/zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://xiahy23.github.io/">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body id="top">
+  <nav aria-label="页面导航">
+    <a href="#research">研究</a>
+    <a href="#education">教育经历</a>
+    <a href="#honors">荣誉</a>
+    <a class="language" href="index.html" lang="en" hreflang="en">English</a>
+  </nav>
+  <main>
+    <header>
+      <h1>夏弘宇 <span lang="en">Hongyu Xia</span></h1>
+      <div class="intro">
+        <p>我是清华大学自动化系本科生，目前在<a href="https://www.bigai.ai/">北京通用人工智能研究院（BIGAI）</a>做科研实习，也在机本智能（ManuPraxRobotics）实习。</p>
+        <p>我的研究方向是<strong>灵巧操作</strong>与强化学习。做实机实验时，我尤其关注相邻两个动作如何衔接。比如，机械手转动物体后，手指应该落在哪里，才能为下一次转动留出施力空间？</p>
+        <div class="contact">
+          <a href="mailto:xiahy23@mails.tsinghua.edu.cn">邮箱</a>
+          <a href="https://github.com/xiahy23">GitHub</a>
+          <a href="https://x.com/xiahy23">X (Twitter)</a>
+        </div>
+      </div>
+    </header>
+    <section id="research">
+      <h2>研究</h2>
+      <article id="sponge">
+        <div class="topic">实机实验</div>
+        <div>
+          <h3>用灵巧手在掌中翻转海绵</h3>
+          <p>在机本智能实习期间，我用公司提供的无极灵巧手做海绵翻转实验。手指松开时，海绵有时会粘在手套上，被手指带回去。我根据相机估计的海绵位置和朝向，设计了一套判断手指何时交接的控制规则。</p>
+        </div>
+      </article>
+      <article id="thin-grasp">
+        <div class="topic">仿真研究</div>
+        <div>
+          <h3>从桌面抓起薄片</h3>
+          <p>薄片平放在桌上时，指尖很难伸到薄片下方。我用强化学习训练同一个策略，让机械臂和手指配合抓取薄片。抓取过程中，薄片的窄边一旦朝向相机，视觉跟踪就可能中断。我在仿真中测试这种情况下机械手能否继续抬起薄片并将它握稳。</p>
+        </div>
+      </article>
+      <article id="sapg">
+        <div class="topic">策略学习</div>
+        <div>
+          <h3>关节控制器如何影响 SAPG 和 PPO 的比较</h3>
+          <p>在掌内操作仿真中，我调整了训练时关节控制器对微小指令的响应方式。在部分任务上，<a href="https://proceedings.mlr.press/v235/singla24a.html">SAPG</a> 和 PPO 的表现排序随之反转。在另一组工具操作实验中，我发现不同策略之间共享经验还会影响学习率的调整。要判断共享的经验本身是否有用，还需要在相同的控制器和学习率设置下做对照。</p>
+        </div>
+      </article>
+    </section>
+    <section id="education">
+      <h2>教育经历</h2>
+      <div class="degree">
+        <div><h3>清华大学</h3>
+          <p>自动化系，自动化专业本科，预计 2027 年毕业</p>
+        </div>
+        <span>2023 年 8 月至今</span>
+      </div>
+    </section>
+    <section id="honors">
+      <h2>主要荣誉</h2>
+      <ul>
+        <li><span class="year">2026</span><div>清华大学萧树铁数学建模奖学金</div></li>
+        <li><span class="year"><span>2024</span><span class="join">、</span><span>2025</span></span><div>国家奖学金</div></li>
+        <li><span class="year">2025</span><div>清华校友黄奕聪通用人工智能奖学金</div></li>
+        <li><span class="year">2025</span><div>清华大学自动化系首届具身智能挑战赛二等奖</div></li>
+        <li><span class="year">2024</span><div>全国大学生数学建模竞赛全国一等奖<span>（队长）</span></div></li>
+        <li><span class="year">2024</span><div>清华大学第二十五届电子设计大赛特等奖</div></li>
+        <li><span class="year">2024</span><div>第四十届全国部分地区大学生物理竞赛一等奖<span>（非物理类 A 组）</span></div></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <span>更新于 2027 年 1 月</span>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

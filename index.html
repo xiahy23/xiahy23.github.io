@@ -1,43 +1,86 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>简单计算器</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="calculatorscript.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hongyu Xia | Robotics and Dexterous Manipulation</title>
+  <meta name="description" content="Hongyu Xia, an undergraduate in Automation at Tsinghua University. I study reinforcement learning and dexterous manipulation in simulation and on real robots.">
+  <meta name="author" content="Hongyu Xia">
+  <link rel="canonical" href="https://xiahy23.github.io/">
+  <link rel="alternate" hreflang="en" href="https://xiahy23.github.io/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://xiahy23.github.io/zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://xiahy23.github.io/">
+  <link rel="stylesheet" href="site.css">
 </head>
-<body>
-    <div class="calculator">
-        <input type="text" id="display" disabled>
-        <div>
-            <button onclick="appendToDisplay('7')">7</button>
-            <button onclick="appendToDisplay('8')">8</button>
-            <button onclick="appendToDisplay('9')">9</button>
-            <button onclick="backspace()">←</button>
-            <button onclick="clearDisplay()">C</button>
+<body id="top">
+  <nav aria-label="Navigation">
+    <a href="#research">Research</a>
+    <a href="#education">Education</a>
+    <a href="#honors">Honors</a>
+    <a class="language" href="zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+  </nav>
+  <main>
+    <header>
+      <h1>Hongyu Xia <span lang="zh-Hans">夏弘宇</span></h1>
+      <div class="intro">
+        <p>I’m an undergraduate in the Department of Automation at Tsinghua University. I’m also a research intern at <a href="https://eng.bigai.ai/about/">BIGAI</a>, and an intern at ManuPraxRobotics <span lang="zh-Hans">(机本智能)</span>.</p>
+        <p>I study <strong>dexterous manipulation</strong> through reinforcement learning and experiments on robot hands. I’m particularly interested in how a hand can finish one movement while leaving its fingers in a good position for the next.</p>
+        <div class="contact">
+          <a href="mailto:xiahy23@mails.tsinghua.edu.cn">Email</a>
+          <a href="https://github.com/xiahy23">GitHub</a>
+          <a href="https://x.com/xiahy23">X (Twitter)</a>
         </div>
+      </div>
+    </header>
+    <section id="research">
+      <h2>Research</h2>
+      <article id="sponge">
+        <div class="topic">Hardware</div>
         <div>
-            <button onclick="appendToDisplay('4')">4</button>
-            <button onclick="appendToDisplay('5')">5</button>
-            <button onclick="appendToDisplay('6')">6</button>
-            <button onclick="appendToDisplay('*')">×</button>
-            <button onclick="appendToDisplay('/')">÷</button>
+          <h3>Turning a kitchen sponge in one hand</h3>
+          <p>A kitchen sponge can stick to a gloved finger as it pulls away, undoing part of the turn. I use visual estimates of the sponge’s position and orientation to time the handoff between fingers. I tested this rule-based controller on a Wuji hand provided by ManuPraxRobotics during my internship there.</p>
         </div>
+      </article>
+      <article id="thin-grasp">
+        <div class="topic">Simulation</div>
         <div>
-            <button onclick="appendToDisplay('1')">1</button>
-            <button onclick="appendToDisplay('2')">2</button>
-            <button onclick="appendToDisplay('3')">3</button>
-            <button onclick="appendToDisplay('+')">+</button>
-            <button onclick="appendToDisplay('-')">-</button>
+          <h3>Picking up a thin plate from a table</h3>
+          <p>When a plate lies flat, there is little room to slip a fingertip underneath. I train a single policy to control the arm and fingers together. In simulation, I test whether the hand can finish the lift and hold the plate steady when the plate turns edge-on to the cameras and visual tracking drops out.</p>
         </div>
+      </article>
+      <article id="sapg">
+        <div class="topic">Policy learning</div>
         <div>
-            <button onclick="appendToDisplay('0')">0</button>
-            <button onclick="appendToDisplay('.')">.</button>
-            <button onclick="appendToDisplay('(')">(</button>
-            <button onclick="appendToDisplay(')')">)</button>
-            <button onclick="calculate()">=</button>
+          <h3>How the joint controller affects comparisons of SAPG and PPO</h3>
+          <p>In simulation, I changed how the joint controller responded to small commands during training. On some tasks, this reversed the ranking of <a href="https://proceedings.mlr.press/v235/singla24a.html">SAPG</a> and PPO. In a separate tool manipulation task, I found that sharing experience across policies also affected how the optimizer adjusted its learning rate. To measure what the shared samples contribute, I need to control for both effects.</p>
         </div>
-    </div>
+      </article>
+    </section>
+    <section id="education">
+      <h2>Education</h2>
+      <div class="degree">
+        <div><h3>Tsinghua University</h3>
+          <p>B.Eng. in Automation, expected 2027</p>
+        </div>
+        <span>Aug 2023 – present</span>
+      </div>
+    </section>
+    <section id="honors">
+      <h2>Selected honors</h2>
+      <ul>
+        <li><span class="year">2026</span><div>Xiao Shutie Mathematical Modeling Scholarship, Tsinghua University</div></li>
+        <li><span class="year"><span>2024</span><span class="join">, </span><span>2025</span></span><div>National Scholarship, China</div></li>
+        <li><span class="year">2025</span><div>Tsinghua Alumni Huang Yicong Scholarship for Artificial General Intelligence</div></li>
+        <li><span class="year">2025</span><div>Second Prize, Tsinghua Department of Automation’s first Embodied AI Challenge</div></li>
+        <li><span class="year">2024</span><div>National First Prize, China Undergraduate Mathematical Contest in Modeling <span>(team captain)</span></div></li>
+        <li><span class="year">2024</span><div>Grand Prize, 25th Tsinghua University Electronic Design Competition</div></li>
+        <li><span class="year">2024</span><div>First Prize, 40th Interregional University Physics Competition <span>(non-physics majors, Group A)</span></div></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <span>Updated January 2027</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 </body>
 </html>

@@ -87,11 +87,9 @@ html:lang(zh) h1 span { letter-spacing: 0; }
   .topic { font-size: .83rem; margin-bottom: .26rem; }
   .degree { flex-direction: column; gap: .25rem; }
   section { margin-bottom: 2.3rem; }
-  li { grid-template-columns: 4.2rem 1fr; }
+  li { grid-template-columns: 5.65rem 1fr; }
   .year { font-size: .85rem; }
   li + li { margin-top: .95rem; }
-  .year span { display: block; }
-  .year .join { display: none; }
   li div { text-wrap: pretty; }
 }
 @media print {

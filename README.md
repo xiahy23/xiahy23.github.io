@@ -14,4 +14,6 @@ The design uses plain HTML, local assets and one stylesheet. Local Chromium chec
 
 ## 2027-01-02
 
+Both pages include a teaching assistant section between Education and Selected Honors. The Fall 2026 Calculus A(2) English section links to Prof. Xiaoling Guo’s faculty profile.
+
 Both homepages list each award year for the National Scholarship (2024, 2025, 2026) and the Huang Yicong Scholarship (2025, 2026). Local Chromium checks passed in English and Chinese at nine viewport widths from 320 to 1280 pixels.

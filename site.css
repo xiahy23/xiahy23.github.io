@@ -85,6 +85,11 @@ html:lang(zh) h1 { letter-spacing: .04em; }
   .language { display: none; }
   li { break-inside: avoid; }
 }
+#research h3 { margin: 0; font-size: 1.06rem; line-height: 1.45; text-wrap: balance; }
+#research p { margin-top: .2rem; line-height: 1.55; }
+#research .authors > * { white-space: nowrap; }
+#research .status { color: #494949; font-size: .94rem; font-style: italic; }
+html:lang(zh) #research .status { font-style: normal; }
 #competitions h2 { text-wrap: balance; }
 #competitions li { display: block; }
 #competitions li + li { margin-top: 1rem; }

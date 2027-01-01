@@ -23,3 +23,5 @@ Robotics and Engineering Competitions replaces News. The new section follows Tea
 Each competition now lists team size and personal contributions, including on-site integration, debugging and troubleshooting at the World Humanoid Robot Games. Both languages match the approved preview. Layout and navigation checks passed at nine viewport widths.
 
 Competition descriptions now start collapsed. Each summary shows the event, date, award and team size. Native HTML details elements support independent expansion without JavaScript. Local Chromium checks covered both languages, pointer and keyboard controls, and narrow and wide layouts.
+
+Research now follows the introduction on both pages. The ongoing Heuristic Learning project lists its title and authors without links or media. Local tests verified author order, visibility, and the absence of project links in both languages. Layout checks passed at nine widths.

@@ -11,3 +11,7 @@ To preview the site, run `python -m http.server 8000 --bind 127.0.0.1` from this
 The homepage lists academic affiliations, research interests, education and honors in English and Chinese. Links below the portrait lead to email, GitHub and X. The introduction outlines the research focus on the limits of robotic hands. A single news item highlights the team’s silver medal in Power Tool Assembly at the 2026 World Humanoid Robot Games.
 
 The design uses plain HTML, local assets and one stylesheet. Local Chromium checks covered both languages, narrow and wide layouts, portrait loading, contact destinations and language switching. The retired subpage and its assets now return HTTP 404 in local tests.
+
+## 2027-01-02
+
+Both homepages list the three National Scholarship years individually (2024, 2025, 2026). Local Chromium checks passed in English and Chinese at nine viewport widths from 320 to 1280 pixels.

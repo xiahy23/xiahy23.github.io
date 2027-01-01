@@ -140,3 +140,14 @@ html:lang(zh) #competitions .role { line-height: 1.75; }
   #competitions .toggle { display: none; }
   #competitions details::details-content { content-visibility: visible; }
 }
+
+#experience .advisors { margin-top: .18rem; font-size: .94rem; color: #494949; }
+#experience .advisors a { white-space: nowrap; }
+#experience .advisors span { display: inline-block; }
+#experience .advisors + .degree { margin-top: .85rem; }
+#experience .degree div { text-wrap: pretty; }
+#experience .position { white-space: nowrap; }
+@media (min-width: 45.01rem) {
+  header { grid-template-rows: auto 1fr auto; }
+}
+header img { border-radius: 12%; }

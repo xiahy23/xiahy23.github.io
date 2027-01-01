@@ -25,3 +25,4 @@ Each competition now lists team size and personal contributions, including on-si
 Competition descriptions now start collapsed. Each summary shows the event, date, award and team size. Native HTML details elements support independent expansion without JavaScript. Local Chromium checks covered both languages, pointer and keyboard controls, and narrow and wide layouts.
 
 Research now follows the introduction on both pages. The ongoing Heuristic Learning project lists its title and authors without links or media. Local tests verified author order, visibility, and the absence of project links in both languages. Layout checks passed at nine widths.
+Both homepages now use the same illustrated portrait. Experience lists the BIGAI and ManuPraxRobotics internships, including the change of advisor at BIGAI. Local Chromium checks passed in both languages at nine viewport widths. The new portrait loads and the retired image path returns HTTP 404 locally.

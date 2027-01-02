@@ -32,3 +32,5 @@ The bilingual [HL field notes](https://xiahy23.github.io/blog/hl-sponge/) and [C
 Both homepages now place Blog directly after the introduction and omit the separate Research section. Select the title to read the article or the subtitle and circular arrow to expand its one-sentence summary. Local browser checks passed at six viewport widths from 320 to 1280 pixels, including keyboard, pointer, article links and independent competition disclosures.
 
 Both [English](blog/hl-sponge/index.html#contributions) and [Chinese](blog/hl-sponge/zh.html#contributions) field notes credit Hongyu Xia and Pengkun Wei for building the system together and Siyuan Huang for advising the project. The four days cover HL experiments and debugging on the existing system. Local Chromium checks covered the byline and layout at seven widths from 320 to 1280 pixels, plus contribution text, links, language switching and the replay slider in both languages.
+
+The [English](index.html#education) and [Chinese](zh.html#education) education sections now show GPA and rank below the degree. Local Chromium checks confirmed the figures fit on one line at seven widths from 320 to 1280 pixels.

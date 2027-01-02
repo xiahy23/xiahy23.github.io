@@ -136,7 +136,7 @@ html:lang(zh) #competitions .role { line-height: 1.75; }
   details::details-content { content-visibility: visible; }
 }
 
-#experience .advisors { margin-top: .18rem; font-size: .94rem; color: #494949; }
+#experience .advisors, #education .academic-standing { margin-top: .18rem; font-size: .94rem; color: #494949; }
 #experience .advisors a { white-space: nowrap; }
 #experience .advisors span { display: inline-block; }
 #experience .advisors + .degree { margin-top: .85rem; }

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Hongyu Xia">
+<meta name="description" content="Four days of spinning a kitchen sponge on a Wuji Hand with Codex (6.3 Astra).">
+<link rel="canonical" href="https://xiahy23.github.io/blog/hl-sponge/">
+<link rel="alternate" hreflang="en" href="https://xiahy23.github.io/blog/hl-sponge/">
+<link rel="alternate" hreflang="zh-Hans" href="https://xiahy23.github.io/blog/hl-sponge/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://xiahy23.github.io/blog/hl-sponge/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Can Heuristic Learning Work on Real Robots?">
+<meta property="og:description" content="Four days of spinning a kitchen sponge on a Wuji Hand with Codex (6.3 Astra).">
+<meta property="og:url" content="https://xiahy23.github.io/blog/hl-sponge/">
+<meta name="referrer" content="no-referrer">
+<title>Can Heuristic Learning Work on Real Robots? | Hongyu Xia</title>
+<link rel="stylesheet" href="article.css">
+</head>
+<body>
+<main lang="en" id="english">
+<nav class="top"><span><a href="../../index.html#blog">← Hongyu Xia　/　Blog</a></span><a href="zh.html" lang="zh-Hans">中文</a></nav>
+<article>
+<h1>Can Heuristic Learning Work on Real Robots?</h1>
+<p class="subtitle"><em>Four days of spinning a kitchen sponge on a Wuji Hand with Codex (6.3 Astra)</em></p>
+<div class="byline">Hongyu Xia　·　<time datetime="2027-01-02">Jan 2, 2027</time>　·　Field notes　·　<a href="https://github.com/xiahy23/hl-sponge-rotation">Code and experiments</a></div>
+
+<p>A few days ago Jiayi Weng used <a href="https://trinkle23897.github.io/beating-neural-nets/">Heuristic Learning (HL)</a> to get a simulated hand to <a href="https://x.com/Trinkle23897/status/2137789994047852852">spin a pen</a>: instead of training a neural network with RL, you have an LLM write control code directly and keep editing it from feedback. He later <a href="https://x.com/Trinkle23897/status/2138731170716414161">asked on X</a> whether that actually works on a real robot, and what breaks first.</p>
+
+<p>We have a Wuji Hand in the lab, so I tried it with a two-sided kitchen sponge. I locked the wrist palm-down and asked Codex (6.3 Astra) to write a 20-joint controller to spin the sponge ten full turns. I ran each version on the robot, sent Codex the videos, logs, and notes on what went wrong, and tested the next edit.</p>
+
+<p>Short answer: <strong>it does move the sponge, but after four days and 82 tries on the robot, the best run was a turn and a half, and I couldn’t reproduce it the next day.</strong> On night one it was already spinning the sponge for several turns in simulation. When I ran that exact motion on the real hand, it dropped the sponge twice, and on video, the sponge was actually turning backwards.</p>
+
+<figure><div class="films"><div><span class="frame" style="background-image:url(drop.jpg)" aria-hidden="true"></span><b>A　Flipped, then dropped</b></div><div><span class="frame" style="background-image:url(hold.jpg)" aria-hidden="true"></span><b>B　Held on, then got stuck</b></div></div><div class="scrub" hidden><button type="button" data-play="Replay" data-pause="Pause">Replay</button><input type="range" min="0" max="11" value="11" aria-label="Scrub through stills from both clips"><output>12 / 12</output></div>
+<figcaption>Twelve frames in order from two real runs. Drag the slider to compare. The clips aren’t time-aligned and just show two typical outcomes.</figcaption></figure>
+
+<h2>HL still needs human heuristics</h2>
+
+<p>At one point the middle and ring fingers were swiping back and forth, and the sponge barely moved. Codex tried several new middle-finger strokes; none of them helped. When I leaned in, I saw why: the thumb and index finger were clamping the sponge in place, so the middle finger was just rubbing across the surface.</p>
+
+<p>I told Codex, and the next edit changed when the thumb moved out of the way and how far the index finger bent. A few tweaks later, the sponge finally flipped cleanly in the hand for the first time.</p>
+
+<p>That edit worked because I spotted the problem first. If I had only dumped the video and logs, it would have stayed stuck or taken a lot more tries.</p>
+
+<h2>It worked in simulation, then got stuck on a real sponge</h2>
+
+<p>The hand can muscle the sponge through a single flip. Keeping it spinning means letting go and pulling the fingers back for the next push, and that’s where sim-to-real fell apart.</p>
+
+<p>The yellow foam squishes when pinched and springs back on release, and the rough green side snags on the Wuji glove fabric a bit like Velcro. As the fingers pulled back, they kept dragging the freshly flipped sponge toward the palm, so the next middle-finger stroke missed the edge completely. Our first-night simulation treated the sponge as a rigid body and captured none of that.</p>
+
+<p>Over these four days we made 177 commits, tried roughly 60 controller versions on the robot, and ran 82 live tests. Midway through, when real runs weren’t improving, I told Codex to pause hardware testing and work purely in simulation using the videos and logs from our failed runs. In 34 straight commits it tuned contact parameters, changed how the fingers reset, and screened candidates from different starting poses. We picked the two best versions for the real hand, and neither even got through the first half-turn.</p>
+
+<p>Simulation got us a working baseline on night one. But when it doesn’t model why the hand is actually jamming, Codex is just spinning its wheels.</p>
+
+<h2>It wouldn’t roll back after breaking what worked</h2>
+
+<p>Another thing I noticed: <strong>when Codex broke a move that already worked, it wouldn’t catch itself or roll back.</strong></p>
+
+<p>Trying to land the second flip, it kept pushing down the same path until the first flip broke too. Left alone, it just kept stacking changes on top of the broken code. I had to stop it and ask it to restore the opening from an earlier run.</p>
+
+<p>With the opening back, it got stuck again. I reached in and nudged the sponge sideways, and the hand kept spinning it. That run didn’t count, but it showed the problem: the sponge had drifted off to one side, and the fingers weren’t pulling it back. Codex built the final version around that idea, sweeping the index, middle, and ring fingers together to recenter the sponge and hold it before releasing the thumb. That version finally managed three half-turns in a row.</p>
+
+<h2>The next day, it didn’t hold up</h2>
+
+<p>On the night of Jan 1, four consecutive runs of the final version completed 0, 3, 1, and 2 half-turns. Running the exact same code on Jan 2, I couldn’t reproduce that turn-and-a-half run at all. In the morning the arm pose was slightly off, and ten tries in a row didn’t finish a single half-turn. After moving the arm back to the previous night’s pose, readjusting the lighting, and running several more batches on and off, the best any run managed was a single half-turn.</p>
+
+<p>Putting one complete six-run batch from day two (0, 0, 0, 1, 1, 1) next to the four runs from the night before: <strong>out of ten tries, six completed the first half-turn, two made a full turn, and only one reached a turn and a half.</strong></p>
+
+<p>Same code, much worse results a day later. Maybe the starting placement was slightly off, or the lighting, vision, or glove had shifted. I haven’t untangled it. The policy is clearly brittle; change the setup a little and it probably takes another round of HL to make it work.</p>
+
+<h2>How much code does it take to spin a sponge?</h2>
+
+<p>Jiayi spun a pen in simulation with 365 bytes of Python. After these runs I checked our own numbers. Stripping out robot I/O, vision, simulation, and eval scripts leaves just the finger controller and adapter (<code>policy.py</code> and <code>adapter.py</code>): <strong>2,176 lines of Python (~80 KB)</strong>, plus a <strong>4.18 MB precomputed motion table</strong> (plain JSON text, under 1 MB as raw floats).</p>
+
+<p>The two aren’t really a fair comparison. Pen spinning just cycles through 8 timed poses and went through a dedicated compression pass. We never asked Codex to clean up or shrink the code, and a real hand needs speed limits, camera-frame sync, and safety stops when the sponge tilts too far or slips out.</p>
+
+<p>More than the line count, what stood out was how Codex fixed the last bug. After my nudge pointed to the fix, it didn’t clean up the old code. It just tacked another <strong>91 lines of Python</strong> onto the existing script to handle the three-finger sweep and thumb release. Every branch and guard from dozens of earlier versions stayed untouched underneath; those 91 lines existed only to patch that one failure.</p>
+
+<p>Testing on a real robot is slow, and touching earlier code easily breaks a flip that already worked. Without cheap automated tests, the model just bolts on patches. If we kept going like this, would it turn into a giant tangle of special-case fixes, or could the model eventually spot simpler rules and make the code shorter again? Over these four days, the code only ever got longer.</p>
+
+<details class="notes"><summary>How those ten runs were selected</summary>
+<p>The four runs on Jan 1 were consecutive tests right after finishing the final policy. On Jan 2 we ran several follow-up batches and selected one complete six-run record afterward (batch G), without dropping any trial inside the batch.</p>
+<p>Both days ran the same motion code with one small difference in safety stops: on Jan 1, excessive tilt stopped the run immediately, while batch G only logged it. Vision tracking also glitched in a few trials. These ten runs are meant to show how the controller behaves and fluctuates in practice, not as a formal independent benchmark.</p></details>
+
+<details class="notes"><summary>What did Codex write?</summary>
+<p>Codex (6.3 Astra) wrote the 20-joint controller in plain Python. At runtime it picks precomputed motions from estimated object pose and joint feedback without calling an LLM. The full setup still uses neural nets: vision relies on <code>SAM 3</code> and <code>FoundationPose</code>, and we checked earlier reinforcement learning trajectories when tuning finger timing.</p></details>
+
+<details class="notes"><summary>Jiayi Weng’s original question on X</summary><aside><a href="https://x.com/Trinkle23897/status/2138731170716414161">Jiayi Weng · @Trinkle23897 ↗</a>
+<img src="question.jpg" lang="zh-Hans" alt="Jiayi Weng asks whether HL policies can work on real hardware.">
+<details><summary>Points 3 and 8 from his post (in Chinese)</summary>
+<img src="point3.jpg" alt="Point 3: show how the agent used feedback to change the policy and the before/after effect.">
+<img src="point8.jpg" alt="Point 8: report zero-shot sim-to-real rate, edit count, and what mattered or didn’t in simulation.">
+</details></aside></details>
+
+<div class="closing-box">
+<strong>Why stop here for now?</strong>
+<p>Base models are going to keep getting stronger. I mostly wanted to see how far 6.3 Astra + HL gets today on a messy real-world manipulation task. I’m not going to keep piling more patches onto this script for now. When the next generation of models comes out, I’ll come back to the same sponge and see how much further it gets on its own.</p>
+</div>
+</article>
+<footer><a href="https://trinkle23897.github.io/beating-neural-nets/">Jiayi Weng · Beating Neural Nets with Code ↗</a><a href="#english">Back to top ↑</a></footer>
+</main>
+<script>document.querySelectorAll('figure').forEach(fig=>{
+ const slider=fig.querySelector('input'), button=fig.querySelector('button'), out=fig.querySelector('output');
+ let timer;
+ function draw(){
+   const n=Number(slider.value);
+   fig.querySelectorAll('.frame').forEach(f=>f.style.backgroundPosition=(n%3)*50+'% '+Math.floor(n/3)*100/3+'%');
+   out.textContent=String(n+1).padStart(2,'0')+' / 12';
+ }
+ function stop(){clearInterval(timer); timer=null;button.textContent=button.dataset.play}
+ slider.addEventListener('input',()=>{stop();draw()});
+ button.addEventListener('click',()=>{
+   if(timer){stop();return}
+   if(slider.value==='11')slider.value=0;
+   draw();button.textContent=button.dataset.pause;
+   timer=setInterval(()=>{slider.stepUp();draw();if(slider.value==='11')stop()},440)
+ });
+ window.addEventListener('hashchange',stop);
+ fig.querySelector('.scrub').hidden=false;
+ draw();
+});</script>
+</body></html>

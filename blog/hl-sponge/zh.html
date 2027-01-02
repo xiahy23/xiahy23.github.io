@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Hongyu Xia">
+<meta name="description" content="用 Codex（6.3 Astra）让灵巧手转百洁布的四天记录。">
+<link rel="canonical" href="https://xiahy23.github.io/blog/hl-sponge/zh.html">
+<link rel="alternate" hreflang="en" href="https://xiahy23.github.io/blog/hl-sponge/">
+<link rel="alternate" hreflang="zh-Hans" href="https://xiahy23.github.io/blog/hl-sponge/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://xiahy23.github.io/blog/hl-sponge/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Heuristic Learning 能在真机上 work 吗？">
+<meta property="og:description" content="用 Codex（6.3 Astra）让灵巧手转百洁布的四天记录。">
+<meta property="og:url" content="https://xiahy23.github.io/blog/hl-sponge/zh.html">
+<meta name="referrer" content="no-referrer">
+<title>Heuristic Learning 能在真机上 work 吗？ | Hongyu Xia</title>
+<link rel="stylesheet" href="article.css">
+</head>
+<body>
+<main lang="zh-Hans" id="chinese">
+<nav class="top"><span><a href="../../zh.html#blog">← 夏弘宇　/　Blog</a></span><a href="index.html" lang="en">English</a></nav>
+<article>
+<h1>Heuristic Learning 能在真机上 work 吗？</h1>
+<p class="subtitle">用 Codex（6.3 Astra）让灵巧手转百洁布的四天记录</p>
+<div class="byline">夏弘宇　·　<time datetime="2027-01-02">2027 年 1 月 2 日</time>　·　实验记录　·　<a href="https://github.com/xiahy23/hl-sponge-rotation">代码与实验记录</a></div>
+
+<p>几天前看到翁家翌用 <a href="https://trinkle23897.github.io/beating-neural-nets/#zh">Heuristic Learning（HL）</a>让灵巧手在仿真里<a href="https://x.com/Trinkle23897/status/2137789994047852852">转起了笔</a>——不靠强化学习训模型，直接让大模型写手指控制代码、看报错反复改。后来他在 X 上<a href="https://x.com/Trinkle23897/status/2138731170716414161">问</a>，这套玩法上真机到底行不行、第一次会翻车在哪。</p>
+
+<p>实验室正好有只 Wuji Hand，我就拿一块双面百洁布试了一下：固定手腕、掌心朝下，让 Codex（6.3 Astra）写程序控制 20 个关节，目标是连转十圈。我在机器旁边跑程序，录视频、导日志，再把我看到的卡壳情况发给它，它改完代码接着上真机试。</p>
+
+<p>先说结果：<strong>真机确实能动起来，但四天跑了 82 次，最好只连翻了一圈半，第二天还没复现出来。</strong>其实第一天晚上仿真里就已经能连转好几圈了；可当晚把同一套动作直接搬上真机，试了两次全掉，回看录像发现连起转方向都是反的。</p>
+
+<figure><div class="films"><div><span class="frame" style="background-image:url(drop.jpg)" aria-hidden="true"></span><b>A　翻过去了，但随后掉了</b></div><div><span class="frame" style="background-image:url(hold.jpg)" aria-hidden="true"></span><b>B　还握在手里，但卡住了</b></div></div><div class="scrub" hidden><button type="button" data-play="重放" data-pause="暂停">重放</button><input type="range" min="0" max="11" value="11" aria-label="拖动查看两段录像的选帧"><output>12 / 12</output></div>
+<figcaption>两段真机录像各抽 12 帧，拖动滑块可对照看。时间没有对齐，只用来示意两种典型结果。</figcaption></figure>
+
+<h2>HL 还需要人给启发</h2>
+
+<p>有一阵子，中指和无名指来回拨，但百洁布却纹丝不动。Codex 连着改了好几版中指的拨法，一点起色都没有。我亲自观察，发现是拇指和食指把百洁布夹死了，中指一直在表面干搓。</p>
+
+<p>我把这个现象告诉 Codex，它下一版立刻去改拇指什么时候让开、食指弯多少。再微调了几轮，百洁布终于第一次在手里翻了面。</p>
+
+<p>这次成功的迭代，我觉得关键在于我先帮它找到了病根。如果只丢给它录像和日志，不加入我的观察和提示，要不就是改不出来，要不就是需要更多的轮次、更多的真机实验次数才能改出来。</p>
+
+<h2>仿真里跑得通，真机卡在百洁布上</h2>
+
+<p>只翻半圈靠手指硬推还能过去，但想连续转，每翻完一次手指都得先松开、撤回原位，准备下一拨。就在撤手指这一步，真机和仿真的差距全暴露了。</p>
+
+<p>百洁布黄色海绵一捏就瘪、松手会回弹，绿色的粗糙面挂在 Wuji 手套上还有点像尼龙搭扣。手指往回撤时，经常顺手把刚翻过去的百洁布又往掌心拽偏一截，下一拨中指照原路伸出去就勾不着边。第一晚的仿真只把百洁布当刚体算，这些全没模拟出来。</p>
+
+<p>这四天我们一共提交了 177 次代码，真机试了约 60 版策略、跑了 82 次。中间有段时间真机一直跑不好，我让 Codex 先别急着上机，专心对照失败的录像和日志在仿真里改。它连着提交了 34 次，调接触参数、改回抓动作、换起手角度反复挑，最后选了两版在仿真里表现最好的上真机——结果两版连第一个半圈都没接稳。</p>
+
+<p>仿真确实帮我在第一晚快速搭出了基本动作。但一旦真正卡壳的原因没被放进仿真里，在电脑里闷头改几十轮，也只是在原地打转。</p>
+
+<h2>改坏了不会自己刹车，最后还是靠人拉回正轨</h2>
+
+<p>除了看不清真机上的卡壳原因，迭代时另一个很明显的感受是：<strong>Codex 把原本能跑通的动作改坏了，并不会及时自己反思、主动回退。</strong></p>
+
+<p>为了把第二下接上，它沿着一个方向连着改了好几版，结果越改越偏，连原来已经能翻面的第一下都翻不过去了。如果没有人拦着，它还是会顺着当前版本继续往上叠新改动。最后是我打断它，让它翻出早先成功的记录，把前半段动作先恢复回来。</p>
+
+<p>前半段恢复后，再卡住时我人工介入，把百洁布往旁边推了一下，它立马又能接着转了。这把算我帮了忙，但也直接暴露了问题：百洁布偏到一边，手指没把它带回中线。Codex 照着这个方向写了最后一版——让食指、中指和无名指一起往侧面摆，先把百洁布带回来兜住再松拇指。这一版终于实现了连翻一圈半。</p>
+
+<h2>隔天复测，没复现一圈半的成绩</h2>
+
+<p>1 月 1 日晚上最后一版连跑四次，分别连翻了 0、3、1、2 个半圈。而 1 月 2 日拿同一份代码接着测，却怎么也复现不出前一天一圈半的效果。早上发现机械臂停的位置偏了一点，连跑十次一个半圈都没接稳；把机械臂调回前一天晚上的姿态、重调了光照，又断断续续跑了好几组，最好也只翻过一个半圈。</p>
+
+<p>拿第二天其中一组连续六次的记录（0、0、0、1、1、1）和前一晚的四次拼在一起看：<strong>十次里，六次接稳了第一个半圈，两次转满一圈，只有一次转到一圈半。</strong></p>
+
+<p>同一份代码隔了一天，表现就变差了。到底是起手摆歪了一点，还是灯光、视觉或手套状态变了，没分析出来，但可以肯定这套策略还不够鲁棒，条件改变后可能又得进行一番 HL 才能 work。</p>
+
+<h2>转一块百洁布，最后写了多少代码？</h2>
+
+<p>翁家翌只用了 365 字节的 Python 就让灵巧手在仿真里转起了笔。跑完实验我也算了算自己的账：去掉真机通信、视觉、仿真和评测脚本，真正管手指动作的代码（<code>policy.py</code> 和 <code>adapter.py</code>）一共 <strong>2,176 行 Python，约 80 KB</strong>，另外还带一个 <strong>4.18 MB 的预计算动作表</strong>（JSON 文本，存成二进制浮点数不到 1 MB）。</p>
+
+<p>当然两件事也没法硬比：转笔只是按固定节拍循环 8 个手势，还专门压过代码；我们不仅没整理过代码，真机还得加上防撞、防超速、等相机新画面、防海绵歪得太离谱这些安全检查。</p>
+
+<p>更让我留意的不是代码有多长，而是 Codex 改最后一版的方式。我用手推完海绵、把问题告诉它之后，它没有去收拾前面的老代码，而是直接在原策略外面套了一层，新加了 <strong>91 行 Python</strong> 来做三指横移和松拇指。前面几十版攒下来的各种分支和保护全都留着没动，这 91 行只管修刚刚碰上的这一个毛病。</p>
+
+<p>真机测一次成本不低，随便改前面已经能翻面的代码又很容易把老动作改坏。在没有便宜、靠谱的自动测试兜底时，模型本能上只敢往上打补丁。再这么改下去，它会变成一个越来越长的补丁山，还是模型迟早能从这些翻车里悟出更通用的转法、把代码重新变短？至少这四天里，我只看到它越变越长。</p>
+
+<details class="notes"><summary>这十次是怎么选的？</summary>
+<p>1 月 1 日的四次是最后一版策略完成后的连续四次实测。1 月 2 日跑了多组补测，实验结束后这里挑了其中一组完整的六次记录（G 组），组内没有剔除任何一次试验。</p>
+<p>两天用的是同一版动作策略，但运行时的保护设置略有区别：第一天海绵歪得太厉害会直接停机，第二天这组只记日志不停机；部分试验也出现过视觉跟踪异常。这里列出这十次是为了直观展示策略的实际表现和波动，不作为严格的独立成功率评测。</p></details>
+
+<details class="notes"><summary>Codex 写了哪部分？</summary>
+<p>Codex（6.3 Astra）写的是控制 20 个关节的纯代码策略。真机跑起来时，程序根据物体位姿和关节反馈从预先算好的动作表里挑下一步，不需要实时调大模型。不过整套系统还是用到了神经网络：视觉定位用了 <code>SAM 3</code> 和 <code>FoundationPose</code>，调手指配合时机时也翻过以前强化学习跑出来的轨迹。</p></details>
+
+<details class="notes"><summary>翁家翌在 X 上的提问</summary><aside><a href="https://x.com/Trinkle23897/status/2138731170716414161">Jiayi Weng · @Trinkle23897 ↗</a>
+<img src="question.jpg" lang="zh-Hans" alt="Jiayi Weng 问，在仿真里用 HL 写的运动控制策略能否上真机。">
+<details><summary>展开原帖第 3、8 条，看看他具体问了什么</summary>
+<img src="point3.jpg" alt="第 3 条，展示模型如何根据反馈修改策略，以及修改前后的效果。">
+<img src="point8.jpg" alt="第 8 条，记录首次迁移、修改次数和仿真里忽略的问题。">
+</details></aside></details>
+
+<div class="closing-box">
+<strong>为什么先停在这里？</strong>
+<p>基模的能力还会继续往上走。这次折腾主要就是想上真机摸个底，看看现在的 6.3 Astra 靠 HL 在复杂灵巧操作上大概能走到哪。我暂时不打算继续往这套代码里硬塞补丁了——等下一代模型出来，再拿同一块百洁布重跑一遍，看它自己能进步多少。</p>
+</div>
+</article>
+<footer><a href="https://trinkle23897.github.io/beating-neural-nets/#zh">Jiayi Weng · Beating Neural Nets with Code ↗</a><a href="#chinese">回到顶部 ↑</a></footer>
+</main>
+<script>document.querySelectorAll('figure').forEach(fig=>{
+ const slider=fig.querySelector('input'), button=fig.querySelector('button'), out=fig.querySelector('output');
+ let timer;
+ function draw(){
+   const n=Number(slider.value);
+   fig.querySelectorAll('.frame').forEach(f=>f.style.backgroundPosition=(n%3)*50+'% '+Math.floor(n/3)*100/3+'%');
+   out.textContent=String(n+1).padStart(2,'0')+' / 12';
+ }
+ function stop(){clearInterval(timer); timer=null;button.textContent=button.dataset.play}
+ slider.addEventListener('input',()=>{stop();draw()});
+ button.addEventListener('click',()=>{
+   if(timer){stop();return}
+   if(slider.value==='11')slider.value=0;
+   draw();button.textContent=button.dataset.pause;
+   timer=setInterval(()=>{slider.stepUp();draw();if(slider.value==='11')stop()},440)
+ });
+ window.addEventListener('hashchange',stop);
+ fig.querySelector('.scrub').hidden=false;
+ draw();
+});</script>
+</body></html>

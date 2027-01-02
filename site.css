@@ -151,3 +151,9 @@ html:lang(zh) #competitions .role { line-height: 1.75; }
   header { grid-template-rows: auto 1fr auto; }
 }
 header img { border-radius: 12%; }
+
+#blog p { color:#484848; margin-top:.26rem; font-size:.96rem; }
+#blog .entry {display:flex; justify-content:space-between; align-items:baseline; gap:.65rem 1rem;}
+#blog .entry a {font-size:1.07rem; font-weight:600}
+@media(max-width:36rem){#blog .entry{flex-direction:column-reverse;gap:.15rem}}
+#blog .entry a em{display:block;margin-top:.15rem;font-size:.97rem;font-weight:400;font-style:italic;line-height:1.45;color:#494949;text-wrap:balance}

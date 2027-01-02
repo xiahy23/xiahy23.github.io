@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="author" content="Hongyu Xia">
+<meta name="author" content="Pengkun Wei">
 <meta name="description" content="用 Codex（6.3 Astra）让灵巧手转百洁布的四天记录。">
 <link rel="canonical" href="https://xiahy23.github.io/blog/hl-sponge/zh.html">
 <link rel="alternate" hreflang="en" href="https://xiahy23.github.io/blog/hl-sponge/">
@@ -23,11 +24,17 @@
 <article>
 <h1>Heuristic Learning 能在真机上 work 吗？</h1>
 <p class="subtitle">用 Codex（6.3 Astra）让灵巧手转百洁布的四天记录</p>
-<div class="byline">夏弘宇　·　<time datetime="2027-01-02">2027 年 1 月 2 日</time>　·　实验记录　·　<a href="https://github.com/xiahy23/hl-sponge-rotation">代码与实验记录</a></div>
+<div class="byline">
+  <div class="authors"><a href="../../zh.html" rel="author">夏弘宇</a> 和 <span lang="en">Pengkun Wei</span></div>
+  <div>指导老师　<a href="https://siyuanhuang.com/">黄思远</a></div>
+  <div class="publication"><time datetime="2027-01-02">2027 年 1 月 2 日</time><a href="https://github.com/xiahy23/hl-sponge-rotation">代码与实验记录</a></div>
+</div>
 
 <p>几天前看到翁家翌用 <a href="https://trinkle23897.github.io/beating-neural-nets/#zh">Heuristic Learning（HL）</a>让灵巧手在仿真里<a href="https://x.com/Trinkle23897/status/2137789994047852852">转起了笔</a>——不靠强化学习训模型，直接让大模型写手指控制代码、看报错反复改。后来他在 X 上<a href="https://x.com/Trinkle23897/status/2138731170716414161">问</a>，这套玩法上真机到底行不行、第一次会翻车在哪。</p>
 
-<p>实验室正好有只 Wuji Hand，我就拿一块双面百洁布试了一下：固定手腕、掌心朝下，让 Codex（6.3 Astra）写程序控制 20 个关节，目标是连转十圈。我在机器旁边跑程序，录视频、导日志，再把我看到的卡壳情况发给它，它改完代码接着上真机试。</p>
+<p>在这之前，我和 Pengkun Wei 已经用实验室的 Wuji Hand 搭好了真机系统。文中说的四天，只算这次做 HL 实验和上机调试的时间。</p>
+
+<p>我找来一块双面百洁布，固定手腕，让掌心朝下，再让 Codex（6.3 Astra）写程序控制 20 个关节，目标是让百洁布连转十圈。我在机器旁边跑程序，录视频、导日志，再把我看到的卡壳情况发给它，它改完代码接着上真机试。</p>
 
 <p>先说结果：<strong>真机确实能动起来，但四天跑了 82 次，最好只连翻了一圈半，第二天还没复现出来。</strong>其实第一天晚上仿真里就已经能连转好几圈了；可当晚把同一套动作直接搬上真机，试了两次全掉，回看录像发现连起转方向都是反的。</p>
 
@@ -96,6 +103,10 @@
 <strong>为什么先停在这里？</strong>
 <p>基模的能力还会继续往上走。这次折腾主要就是想上真机摸个底，看看现在的 6.3 Astra 靠 HL 在复杂灵巧操作上大概能走到哪。我暂时不打算继续往这套代码里硬塞补丁了——等下一代模型出来，再拿同一块百洁布重跑一遍，看它自己能进步多少。</p>
 </div>
+<section class="credits" id="contributions">
+<h2>贡献说明</h2>
+<p>夏弘宇和 Pengkun Wei 共同搭建了真机实验系统。夏弘宇在真机上测试了各版策略，根据实验结果与 Codex 一起修改控制代码，并撰写了本文。黄思远老师指导了本项目，并参与了实验结果的分析与讨论。</p>
+</section>
 </article>
 <footer><a href="https://trinkle23897.github.io/beating-neural-nets/#zh">Jiayi Weng · Beating Neural Nets with Code ↗</a><a href="#chinese">回到顶部 ↑</a></footer>
 </main>

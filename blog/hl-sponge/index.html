@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="author" content="Hongyu Xia">
+<meta name="author" content="Pengkun Wei">
 <meta name="description" content="Four days of spinning a kitchen sponge on a Wuji Hand with Codex (6.3 Astra).">
 <link rel="canonical" href="https://xiahy23.github.io/blog/hl-sponge/">
 <link rel="alternate" hreflang="en" href="https://xiahy23.github.io/blog/hl-sponge/">
@@ -23,11 +24,17 @@
 <article>
 <h1>Can Heuristic Learning Work on Real Robots?</h1>
 <p class="subtitle"><em>Four days of spinning a kitchen sponge on a Wuji Hand with Codex (6.3 Astra)</em></p>
-<div class="byline">Hongyu Xia　·　<time datetime="2027-01-02">Jan 2, 2027</time>　·　Field notes　·　<a href="https://github.com/xiahy23/hl-sponge-rotation">Code and experiments</a></div>
+<div class="byline">
+  <div class="authors"><a href="../../index.html" rel="author">Hongyu Xia</a> &amp; <span>Pengkun Wei</span></div>
+  <div>Advised by <a href="https://siyuanhuang.com/">Siyuan Huang</a></div>
+  <div class="publication"><time datetime="2027-01-02">Jan 2, 2027</time><a href="https://github.com/xiahy23/hl-sponge-rotation">Code and experiments</a></div>
+</div>
 
 <p>A few days ago Jiayi Weng used <a href="https://trinkle23897.github.io/beating-neural-nets/">Heuristic Learning (HL)</a> to get a simulated hand to <a href="https://x.com/Trinkle23897/status/2137789994047852852">spin a pen</a>: instead of training a neural network with RL, you have an LLM write control code directly and keep editing it from feedback. He later <a href="https://x.com/Trinkle23897/status/2138731170716414161">asked on X</a> whether that actually works on a real robot, and what breaks first.</p>
 
-<p>We have a Wuji Hand in the lab, so I tried it with a two-sided kitchen sponge. I locked the wrist palm-down and asked Codex (6.3 Astra) to write a 20-joint controller to spin the sponge ten full turns. I ran each version on the robot, sent Codex the videos, logs, and notes on what went wrong, and tested the next edit.</p>
+<p>Pengkun Wei and I had already built a setup around a Wuji Hand in the lab. The four days I describe here cover just the HL experiments and debugging on the robot.</p>
+
+<p>I picked a two-sided kitchen sponge, locked the wrist palm-down and asked Codex (6.3 Astra) to write a 20-joint controller to spin the sponge ten full turns. I ran each version on the robot, sent Codex the videos, logs, and notes on what went wrong, and tested the next edit.</p>
 
 <p>Short answer: <strong>it does move the sponge, but after four days and 82 tries on the robot, the best run was a turn and a half, and I couldn’t reproduce it the next day.</strong> On night one it was already spinning the sponge for several turns in simulation. When I ran that exact motion on the real hand, it dropped the sponge twice, and on video, the sponge was actually turning backwards.</p>
 
@@ -96,6 +103,10 @@
 <strong>Why stop here for now?</strong>
 <p>Base models are going to keep getting stronger. I mostly wanted to see how far 6.3 Astra + HL gets today on a messy real-world manipulation task. I’m not going to keep piling more patches onto this script for now. When the next generation of models comes out, I’ll come back to the same sponge and see how much further it gets on its own.</p>
 </div>
+<section class="credits" id="contributions">
+<h2>Contributions</h2>
+<p>Hongyu Xia and Pengkun Wei built the robotic system together. Hongyu iterated on the control policy with Codex, ran the hardware trials and wrote this post. Siyuan Huang advised the project and helped interpret the results.</p>
+</section>
 </article>
 <footer><a href="https://trinkle23897.github.io/beating-neural-nets/">Jiayi Weng · Beating Neural Nets with Code ↗</a><a href="#english">Back to top ↑</a></footer>
 </main>
